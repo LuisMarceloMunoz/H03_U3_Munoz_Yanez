@@ -1,6 +1,6 @@
 # H03 · Viga bicapa madera–hormigón automatizada en APDL y PyMAPDL
 
-Equipo Munoz_Yanez: Luis Muñoz y Gustavo Yáñez. Unidad 3, Hito 3.
+Luis Muñoz y Gustavo Yáñez. Unidad 3, Hito 3.
 
 Modelo 2D (PLANE182, tensión plana con espesor b = 200 mm) de una viga bicapa simplemente apoyada:
 caso base en APDL, automatización en PyMAPDL, estudio de malla M1–M3, barrido de 9 casos (q, Ec) y
