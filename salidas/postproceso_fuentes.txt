@@ -1,0 +1,3 @@
+convergencia=salidas/convergencia_20261208_193926_970922
+parametrico=salidas/parametrico_20261208_193956_916477
+apdl=salidas/apdl_20261208_193844_207956

@@ -1,0 +1,128 @@
+caso,prueba,valor,referencia,tolerancia,unidad,cumple,observacion
+CONV_M1,resultante_nodal,-40000.000000,-40000.000000,4.00e-02,N,si,referencia analitica -q*L; fuerzas de malla_2d.fuerzas_superiores
+CONV_M1,equilibrio_eR,4.265e-09,0,0.1,%,si,RAy=20000.0000 N; RBy=20000.0000 N; qL=40000.0 N (analitica)
+CONV_M2,resultante_nodal,-40000.000000,-40000.000000,4.00e-02,N,si,referencia analitica -q*L; fuerzas de malla_2d.fuerzas_superiores
+CONV_M2,equilibrio_eR,1.202e-08,0,0.1,%,si,RAy=20000.0000 N; RBy=20000.0000 N; qL=40000.0 N (analitica)
+CONV_M3,resultante_nodal,-40000.000000,-40000.000000,4.00e-02,N,si,referencia analitica -q*L; fuerzas de malla_2d.fuerzas_superiores
+CONV_M3,equilibrio_eR,5.984e-08,0,0.1,%,si,RAy=20000.0000 N; RBy=20000.0000 N; qL=40000.0 N (analitica)
+P11,resultante_nodal,-32000.000000,-32000.000000,3.20e-02,N,si,referencia analitica -q*L; fuerzas de malla_2d.fuerzas_superiores
+P11,equilibrio_eR,1.108e-08,0,0.1,%,si,RAy=16000.0000 N; RBy=16000.0000 N; qL=32000.0 N (analitica)
+P12,resultante_nodal,-32000.000000,-32000.000000,3.20e-02,N,si,referencia analitica -q*L; fuerzas de malla_2d.fuerzas_superiores
+P12,equilibrio_eR,1.203e-08,0,0.1,%,si,RAy=16000.0000 N; RBy=16000.0000 N; qL=32000.0 N (analitica)
+P13,resultante_nodal,-32000.000000,-32000.000000,3.20e-02,N,si,referencia analitica -q*L; fuerzas de malla_2d.fuerzas_superiores
+P13,equilibrio_eR,1.000e-08,0,0.1,%,si,RAy=16000.0000 N; RBy=16000.0000 N; qL=32000.0 N (analitica)
+P21,resultante_nodal,-40000.000000,-40000.000000,4.00e-02,N,si,referencia analitica -q*L; fuerzas de malla_2d.fuerzas_superiores
+P21,equilibrio_eR,1.108e-08,0,0.1,%,si,RAy=20000.0000 N; RBy=20000.0000 N; qL=40000.0 N (analitica)
+P22,resultante_nodal,-40000.000000,-40000.000000,4.00e-02,N,si,referencia analitica -q*L; fuerzas de malla_2d.fuerzas_superiores
+P22,equilibrio_eR,1.202e-08,0,0.1,%,si,RAy=20000.0000 N; RBy=20000.0000 N; qL=40000.0 N (analitica)
+P23,resultante_nodal,-40000.000000,-40000.000000,4.00e-02,N,si,referencia analitica -q*L; fuerzas de malla_2d.fuerzas_superiores
+P23,equilibrio_eR,1.000e-08,0,0.1,%,si,RAy=20000.0000 N; RBy=20000.0000 N; qL=40000.0 N (analitica)
+P31,resultante_nodal,-48000.000000,-48000.000000,4.80e-02,N,si,referencia analitica -q*L; fuerzas de malla_2d.fuerzas_superiores
+P31,equilibrio_eR,1.108e-08,0,0.1,%,si,RAy=24000.0000 N; RBy=24000.0000 N; qL=48000.0 N (analitica)
+P32,resultante_nodal,-48000.000000,-48000.000000,4.80e-02,N,si,referencia analitica -q*L; fuerzas de malla_2d.fuerzas_superiores
+P32,equilibrio_eR,1.202e-08,0,0.1,%,si,RAy=24000.0000 N; RBy=24000.0000 N; qL=48000.0 N (analitica)
+P33,resultante_nodal,-48000.000000,-48000.000000,4.80e-02,N,si,referencia analitica -q*L; fuerzas de malla_2d.fuerzas_superiores
+P33,equilibrio_eR,1.000e-08,0,0.1,%,si,RAy=24000.0000 N; RBy=24000.0000 N; qL=48000.0 N (analitica)
+CONV_M1,apdl_vs_pymapdl_u_c_mm,0.000e+00,0,0.0001,%,si,PyMAPDL=-3.9308287; APDL=-3.9308287 (apdl_20261208_193844_207956); ambos son salidas del motor
+CONV_M1,apdl_vs_pymapdl_RAy_N,0.000e+00,0,0.0001,%,si,PyMAPDL=20000; APDL=20000 (apdl_20261208_193844_207956); ambos son salidas del motor
+CONV_M1,apdl_vs_pymapdl_RBy_N,0.000e+00,0,0.0001,%,si,PyMAPDL=20000; APDL=20000 (apdl_20261208_193844_207956); ambos son salidas del motor
+CONV_M1,apdl_vs_pymapdl_sx_m_MPa,0.000e+00,0,0.0001,%,si,PyMAPDL=1.4639357; APDL=1.4639357 (apdl_20261208_193844_207956); ambos son salidas del motor
+CONV_M1,apdl_vs_pymapdl_sx_c_MPa,0.000e+00,0,0.0001,%,si,PyMAPDL=-4.4013071; APDL=-4.4013071 (apdl_20261208_193844_207956); ambos son salidas del motor
+CONV_M1->M2,cambio_u_c_mm,0.449,0,2.0,%,si,informativo: suficiencia de M1
+CONV_M1->M2,cambio_sx_m_MPa,0.107,0,5.0,%,si,informativo: suficiencia de M1
+CONV_M1->M2,cambio_sx_c_MPa,0.105,0,5.0,%,si,informativo: suficiencia de M1
+CONV_M2->M3,cambio_u_c_mm,0.394,0,2.0,%,si,criterio docente M2->M3
+CONV_M2->M3,cambio_sx_m_MPa,0.027,0,5.0,%,si,criterio docente M2->M3
+CONV_M2->M3,cambio_sx_c_MPa,0.026,0,5.0,%,si,criterio docente M2->M3
+P11,linealidad_q_u_c_mm,2.581e-14,0,0.001,%,si,comparado con P21 escalado por q=6.4/8.0
+P11,linealidad_q_RAy_N,7.958e-14,0,0.001,%,si,comparado con P21 escalado por q=6.4/8.0
+P11,linealidad_q_sx_m_MPa,1.047e-06,0,0.001,%,si,comparado con P21 escalado por q=6.4/8.0
+P11,linealidad_q_sx_c_MPa,4.180e-06,0,0.001,%,si,comparado con P21 escalado por q=6.4/8.0
+P31,linealidad_q_u_c_mm,0.000e+00,0,0.001,%,si,comparado con P21 escalado por q=9.6/8.0
+P31,linealidad_q_RAy_N,4.396e-13,0,0.001,%,si,comparado con P21 escalado por q=9.6/8.0
+P31,linealidad_q_sx_m_MPa,2.793e-06,0,0.001,%,si,comparado con P21 escalado por q=9.6/8.0
+P31,linealidad_q_sx_c_MPa,1.858e-06,0,0.001,%,si,comparado con P21 escalado por q=9.6/8.0
+P12,linealidad_q_u_c_mm,2.812e-14,0,0.001,%,si,comparado con P22 escalado por q=6.4/8.0
+P12,linealidad_q_RAy_N,1.478e-13,0,0.001,%,si,comparado con P22 escalado por q=6.4/8.0
+P12,linealidad_q_sx_m_MPa,6.101e-06,0,0.001,%,si,comparado con P22 escalado por q=6.4/8.0
+P12,linealidad_q_sx_c_MPa,2.029e-06,0,0.001,%,si,comparado con P22 escalado por q=6.4/8.0
+P32,linealidad_q_u_c_mm,3.749e-14,0,0.001,%,si,comparado con P22 escalado por q=9.6/8.0
+P32,linealidad_q_RAy_N,9.853e-13,0,0.001,%,si,comparado con P22 escalado por q=9.6/8.0
+P32,linealidad_q_sx_m_MPa,2.711e-06,0,0.001,%,si,comparado con P22 escalado por q=9.6/8.0
+P32,linealidad_q_sx_c_MPa,9.019e-07,0,0.001,%,si,comparado con P22 escalado por q=9.6/8.0
+P13,linealidad_q_u_c_mm,6.006e-14,0,0.001,%,si,comparado con P23 escalado por q=6.4/8.0
+P13,linealidad_q_RAy_N,5.571e-13,0,0.001,%,si,comparado con P23 escalado por q=6.4/8.0
+P13,linealidad_q_sx_m_MPa,1.995e-06,0,0.001,%,si,comparado con P23 escalado por q=6.4/8.0
+P13,linealidad_q_sx_c_MPa,3.318e-06,0,0.001,%,si,comparado con P23 escalado por q=6.4/8.0
+P33,linealidad_q_u_c_mm,2.002e-14,0,0.001,%,si,comparado con P23 escalado por q=9.6/8.0
+P33,linealidad_q_RAy_N,2.728e-13,0,0.001,%,si,comparado con P23 escalado por q=9.6/8.0
+P33,linealidad_q_sx_m_MPa,1.995e-06,0,0.001,%,si,comparado con P23 escalado por q=9.6/8.0
+P33,linealidad_q_sx_c_MPa,0.000e+00,0,0.001,%,si,comparado con P23 escalado por q=9.6/8.0
+P22,repetibilidad_u_c_mm,0.000e+00,0,0.0001,%,si,"igual a CONV_M2 (otra sesion, mismas entradas)"
+P22,repetibilidad_RAy_N,0.000e+00,0,0.0001,%,si,"igual a CONV_M2 (otra sesion, mismas entradas)"
+P22,repetibilidad_RBy_N,0.000e+00,0,0.0001,%,si,"igual a CONV_M2 (otra sesion, mismas entradas)"
+P22,repetibilidad_sx_m_MPa,0.000e+00,0,0.0001,%,si,"igual a CONV_M2 (otra sesion, mismas entradas)"
+P22,repetibilidad_sx_c_MPa,0.000e+00,0,0.0001,%,si,"igual a CONV_M2 (otra sesion, mismas entradas)"
+P11,cambio_barrido_M2->M3_u_c_mm,0.363,0,2.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P11,cambio_barrido_M2->M3_sx_m_MPa,0.027,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P11,cambio_barrido_M2->M3_sx_c_MPa,0.026,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P12,cambio_barrido_M2->M3_u_c_mm,0.394,0,2.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P12,cambio_barrido_M2->M3_sx_m_MPa,0.027,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P12,cambio_barrido_M2->M3_sx_c_MPa,0.026,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P13,cambio_barrido_M2->M3_u_c_mm,0.419,0,2.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P13,cambio_barrido_M2->M3_sx_m_MPa,0.027,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P13,cambio_barrido_M2->M3_sx_c_MPa,0.026,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P21,cambio_barrido_M2->M3_u_c_mm,0.363,0,2.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P21,cambio_barrido_M2->M3_sx_m_MPa,0.027,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P21,cambio_barrido_M2->M3_sx_c_MPa,0.026,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P22,cambio_barrido_M2->M3_u_c_mm,0.394,0,2.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P22,cambio_barrido_M2->M3_sx_m_MPa,0.027,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P22,cambio_barrido_M2->M3_sx_c_MPa,0.026,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P23,cambio_barrido_M2->M3_u_c_mm,0.419,0,2.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P23,cambio_barrido_M2->M3_sx_m_MPa,0.027,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P23,cambio_barrido_M2->M3_sx_c_MPa,0.026,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P31,cambio_barrido_M2->M3_u_c_mm,0.363,0,2.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P31,cambio_barrido_M2->M3_sx_m_MPa,0.027,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P31,cambio_barrido_M2->M3_sx_c_MPa,0.026,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P32,cambio_barrido_M2->M3_u_c_mm,0.394,0,2.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P32,cambio_barrido_M2->M3_sx_m_MPa,0.027,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P32,cambio_barrido_M2->M3_sx_c_MPa,0.026,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P33,cambio_barrido_M2->M3_u_c_mm,0.419,0,2.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P33,cambio_barrido_M2->M3_sx_m_MPa,0.027,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+P33,cambio_barrido_M2->M3_sx_c_MPa,0.026,0,5.0,%,si,"misma combinacion (q,Ec) en parametrico_20261208_194031_357249; cambio solo numerico"
+CONV_M1,euler_bernoulli_u_c_mm,3.93083,3.82966,sin umbral,mm,no_aplica,diferencia +2.64 %; referencia analitica EB (|u| para desplazamiento)
+CONV_M1,euler_bernoulli_sx_m_MPa,1.46394,1.47059,sin umbral,MPa,no_aplica,diferencia -0.45 %; referencia analitica EB (|u| para desplazamiento)
+CONV_M1,euler_bernoulli_sx_c_MPa,-4.40131,-4.41176,sin umbral,MPa,no_aplica,diferencia +0.24 %; referencia analitica EB (|u| para desplazamiento)
+CONV_M2,euler_bernoulli_u_c_mm,3.94855,3.82966,sin umbral,mm,no_aplica,diferencia +3.10 %; referencia analitica EB (|u| para desplazamiento)
+CONV_M2,euler_bernoulli_sx_m_MPa,1.46551,1.47059,sin umbral,MPa,no_aplica,diferencia -0.35 %; referencia analitica EB (|u| para desplazamiento)
+CONV_M2,euler_bernoulli_sx_c_MPa,-4.40595,-4.41176,sin umbral,MPa,no_aplica,diferencia +0.13 %; referencia analitica EB (|u| para desplazamiento)
+CONV_M3,euler_bernoulli_u_c_mm,3.96416,3.82966,sin umbral,mm,no_aplica,diferencia +3.51 %; referencia analitica EB (|u| para desplazamiento)
+CONV_M3,euler_bernoulli_sx_m_MPa,1.4659,1.47059,sin umbral,MPa,no_aplica,diferencia -0.32 %; referencia analitica EB (|u| para desplazamiento)
+CONV_M3,euler_bernoulli_sx_c_MPa,-4.40712,-4.41176,sin umbral,MPa,no_aplica,diferencia +0.11 %; referencia analitica EB (|u| para desplazamiento)
+P11,euler_bernoulli_u_c_mm,3.4416,3.34582,sin umbral,mm,no_aplica,diferencia +2.86 %; referencia analitica EB (|u| para desplazamiento)
+P11,euler_bernoulli_sx_m_MPa,1.13823,1.14204,sin umbral,MPa,no_aplica,diferencia -0.33 %; referencia analitica EB (|u| para desplazamiento)
+P11,euler_bernoulli_sx_c_MPa,-3.42202,-3.42612,sin umbral,MPa,no_aplica,diferencia +0.12 %; referencia analitica EB (|u| para desplazamiento)
+P12,euler_bernoulli_u_c_mm,3.15884,3.06373,sin umbral,mm,no_aplica,diferencia +3.10 %; referencia analitica EB (|u| para desplazamiento)
+P12,euler_bernoulli_sx_m_MPa,1.17241,1.17647,sin umbral,MPa,no_aplica,diferencia -0.35 %; referencia analitica EB (|u| para desplazamiento)
+P12,euler_bernoulli_sx_c_MPa,-3.52476,-3.52941,sin umbral,MPa,no_aplica,diferencia +0.13 %; referencia analitica EB (|u| para desplazamiento)
+P13,euler_bernoulli_u_c_mm,2.95767,2.86315,sin umbral,mm,no_aplica,diferencia +3.30 %; referencia analitica EB (|u| para desplazamiento)
+P13,euler_bernoulli_sx_m_MPa,1.19512,1.1994,sin umbral,MPa,no_aplica,diferencia -0.36 %; referencia analitica EB (|u| para desplazamiento)
+P13,euler_bernoulli_sx_c_MPa,-3.59305,-3.5982,sin umbral,MPa,no_aplica,diferencia +0.14 %; referencia analitica EB (|u| para desplazamiento)
+P21,euler_bernoulli_u_c_mm,4.30199,4.18228,sin umbral,mm,no_aplica,diferencia +2.86 %; referencia analitica EB (|u| para desplazamiento)
+P21,euler_bernoulli_sx_m_MPa,1.42279,1.42755,sin umbral,MPa,no_aplica,diferencia -0.33 %; referencia analitica EB (|u| para desplazamiento)
+P21,euler_bernoulli_sx_c_MPa,-4.27753,-4.28266,sin umbral,MPa,no_aplica,diferencia +0.12 %; referencia analitica EB (|u| para desplazamiento)
+P22,euler_bernoulli_u_c_mm,3.94855,3.82966,sin umbral,mm,no_aplica,diferencia +3.10 %; referencia analitica EB (|u| para desplazamiento)
+P22,euler_bernoulli_sx_m_MPa,1.46551,1.47059,sin umbral,MPa,no_aplica,diferencia -0.35 %; referencia analitica EB (|u| para desplazamiento)
+P22,euler_bernoulli_sx_c_MPa,-4.40595,-4.41176,sin umbral,MPa,no_aplica,diferencia +0.13 %; referencia analitica EB (|u| para desplazamiento)
+P23,euler_bernoulli_u_c_mm,3.69708,3.57894,sin umbral,mm,no_aplica,diferencia +3.30 %; referencia analitica EB (|u| para desplazamiento)
+P23,euler_bernoulli_sx_m_MPa,1.4939,1.49925,sin umbral,MPa,no_aplica,diferencia -0.36 %; referencia analitica EB (|u| para desplazamiento)
+P23,euler_bernoulli_sx_c_MPa,-4.49132,-4.49775,sin umbral,MPa,no_aplica,diferencia +0.14 %; referencia analitica EB (|u| para desplazamiento)
+P31,euler_bernoulli_u_c_mm,5.16239,5.01874,sin umbral,mm,no_aplica,diferencia +2.86 %; referencia analitica EB (|u| para desplazamiento)
+P31,euler_bernoulli_sx_m_MPa,1.70735,1.71306,sin umbral,MPa,no_aplica,diferencia -0.33 %; referencia analitica EB (|u| para desplazamiento)
+P31,euler_bernoulli_sx_c_MPa,-5.13303,-5.13919,sin umbral,MPa,no_aplica,diferencia +0.12 %; referencia analitica EB (|u| para desplazamiento)
+P32,euler_bernoulli_u_c_mm,4.73826,4.59559,sin umbral,mm,no_aplica,diferencia +3.10 %; referencia analitica EB (|u| para desplazamiento)
+P32,euler_bernoulli_sx_m_MPa,1.75861,1.76471,sin umbral,MPa,no_aplica,diferencia -0.35 %; referencia analitica EB (|u| para desplazamiento)
+P32,euler_bernoulli_sx_c_MPa,-5.28714,-5.29412,sin umbral,MPa,no_aplica,diferencia +0.13 %; referencia analitica EB (|u| para desplazamiento)
+P33,euler_bernoulli_u_c_mm,4.4365,4.29473,sin umbral,mm,no_aplica,diferencia +3.30 %; referencia analitica EB (|u| para desplazamiento)
+P33,euler_bernoulli_sx_m_MPa,1.79268,1.7991,sin umbral,MPa,no_aplica,diferencia -0.36 %; referencia analitica EB (|u| para desplazamiento)
+P33,euler_bernoulli_sx_c_MPa,-5.38958,-5.3973,sin umbral,MPa,no_aplica,diferencia +0.14 %; referencia analitica EB (|u| para desplazamiento)

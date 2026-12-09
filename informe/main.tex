@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,siunitx,url,array}
+% Adaptación de la plantilla de informe U1: se conserva preámbulo, A4, 11 pt y margen 2.4 cm.
+% Límite de la entrega: 3 páginas, incluidos título, figuras, bibliografía y declaración.
+\sisetup{output-decimal-marker={,},group-digits=false}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}
+\input{valores.tex} % valores generados por src/postproceso.py desde salidas/
+\title{Hito 3: modelo automatizado y verificable de una viga bicapa madera--hormigón}
+\author{Luis Muñoz y Gustavo Yáñez (equipo Munoz\_Yanez)}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\section{Problema y objetivo}
+Obtener de forma reproducible la flecha en $(L/2,0)$, las reacciones verticales y $\sigma_{xx}$ en $(L/2,150)$ (madera) y $(L/2,350)$~mm (hormigón) de una viga bicapa simplemente apoyada, justificar una malla y cuantificar la sensibilidad a $q$ y $E_c$.
+
+\section{Datos, supuestos y método}
+$L=5000$~mm; ancho común $b=200$~mm; madera inferior $h_m=300$~mm, $E_m=10000$~MPa, $\nu=0{,}30$; hormigón superior $h_c=100$~mm, $E_c=30000$~MPa (base), $\nu=0{,}20$; $q=8$~N/mm hacia abajo en el borde superior. Unidades N--mm--MPa. Apoyos: A$=(0,0)$ con $u_x=u_y=0$ y B$=(L,0)$ con $u_y=0$. Hipótesis: estática lineal, pequeñas deformaciones, materiales constantes, unión perfecta por nodos compartidos y sin peso propio. La madera se trata como isótropa efectiva, simplificación que no describe la madera real (ortótropa). Se usa PLANE182 en tensión plana con espesor ($\text{KEYOPT}(3)=3$, $R=b$) y deformación mejorada ($\text{KEYOPT}(1)=2$)~\cite{plane182}. La carga lineal se aplica como fuerzas nodales consistentes $-q\,\Delta x$ (la mitad en los extremos), de modo que la resultante es $-qL$ sin volver a multiplicar por $b$.
+
+\textbf{Referencia independiente} (\texttt{src/referencia.py}): Euler--Bernoulli con sección transformada,
+\begin{equation}
+\bar y=\frac{\sum E_iA_iy_i}{\sum E_iA_i},\quad D=\sum E_i\big(I_i+A_i(y_i-\bar y)^2\big),\quad
+\delta=\frac{5qL^4}{384D},\quad \sigma_{xx}=-\frac{E_i\,M\,(y-\bar y)}{D},\ M=\frac{qL^2}{8},
+\end{equation}
+con $\bar y=\ybarEB$~mm y $D=\DEB$~N\,mm$^2$ en el caso base. Las hipótesis de viga (secciones planas, sin cortante, apoyo en el eje) no son idénticas a las del continuo 2D: solo se espera coincidencia aproximada.
+
+\textbf{Implementación.} M1 se construyó por comandos en \texttt{apdl/modelo\_base.mac} y se automatizó con métodos PyMAPDL en \texttt{src/modelo.py}~\cite{pymapdl}; la geometría y conectividad son las suministradas (\texttt{malla\_base.mac}, \texttt{malla\_2d.py}), sin cambios (Cuadro~\ref{tab:eq}). Las tensiones se recuperan con \texttt{*GET} nodal~\cite{get} seleccionando solo los elementos del material consultado, sin promediar a través de la interfaz. Cada caso parte de una base limpia (\texttt{/CLEAR}) y las selecciones se restablecen con \texttt{ALLSEL}; \texttt{estudio.py} registra el estado de cada caso y un fallo nunca se guarda como cero (hubo \nFallos\ fallos).
+
+\begin{table}[htbp]\centering\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.05}
+\caption{Correspondencia APDL $\leftrightarrow$ PyMAPDL por bloques.}\label{tab:eq}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{6.6cm}}\toprule
+Bloque & APDL (\texttt{modelo\_base.mac}) & PyMAPDL (\texttt{modelo.py}) \\\midrule
+Material y elemento & \texttt{ET,1,PLANE182}, \texttt{KEYOPT,1,1,2}, \texttt{KEYOPT,1,3,3}, \texttt{R,1,ANCHO}, \texttt{MP,EX/PRXY} & \texttt{propiedades()}: \texttt{et}, \texttt{keyopt}, \texttt{r}, \texttt{mp}, \texttt{type}, \texttt{real} \\
+Cargas y apoyos & \texttt{D,1,UX/UY}, \texttt{D,NROD,UY}; \texttt{*DO}: \texttt{F,n,FY,-q*DX} & \texttt{contorno\_y\_carga()}: \texttt{d(...)}, \texttt{f(n,'FY',f)} \\
+Resultados & \texttt{*GET,...,U,Y} y \texttt{RF,FY}; \texttt{ESEL,S,MAT}, \texttt{NSLE}, \texttt{*GET,...,S,X} & \texttt{extraer()}: \texttt{get\_value}, \texttt{esel('S','MAT',...)}, \texttt{nsle} \\\bottomrule
+\end{tabular}\end{table}
+
+\section{Resultados y verificación}
+MAPDL 2026~R1 (licencia Student), PyMAPDL~0.74.1, Python~3.12.10; versiones en \texttt{salidas/} y \texttt{requirements-lock.txt}. Cuadros y figuras se regeneran con \texttt{python src/postproceso.py --malla M2} (carpetas usadas en \texttt{salidas/postproceso\_fuentes.txt}); las \nVer\ comprobaciones están en \texttt{salidas/verificacion.csv}. $e_R=100|R_{Ay}+R_{By}-qL|/|qL|$; $c_Q=100|Q_\text{fina}-Q_\text{previa}|/|Q_\text{fina}|$.
+
+\begin{table}[htbp]\centering\setlength{\tabcolsep}{3pt}
+\caption{Convergencia con los datos base y referencia Euler--Bernoulli (EB). $c_\sigma$: madera / hormigón.}\label{tab:conv}
+\input{tabla_convergencia.tex}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Verificaciones y criterios de aceptación (criterios docentes, no normativos).}\label{tab:ver}
+\input{tabla_verificacion.tex}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/convergencia.pdf}
+\caption{Convergencia de las variables de interés (datos base) y referencia EB.}\label{fig:conv}
+\medskip
+\includegraphics[width=\textwidth]{figures/sensibilidad.pdf}
+\caption{Barrido de 9 casos en \mallaSel: flecha frente a $q$ y tensión normalizada $\sigma_{xx}/q$ frente a $E_c$.}\label{fig:sens}
+\end{figure}
+
+\section{Interpretación y conclusiones}
+\textbf{Verificación.} Se cumplen todas las comprobaciones del Cuadro~\ref{tab:ver}. El equilibrio se cumple a precisión numérica y APDL y PyMAPDL coinciden en M1 (diferencia máx. \maxInterfaz\,\%): ambas interfaces implementan el mismo modelo, lo que no reemplaza el contraste independiente.
+
+\textbf{Malla.} El cambio M2$\to$M3 es \cUTres\,\% en $|u_y|$ y \cSmTres\,\% / \cScTres\,\% en las tensiones, todos bajo los umbrales de 2\,\% y 5\,\%. Se elige \textbf{M2} (1280 elementos). El barrido también se ejecutó en M3, solo como control: el cambio máximo en los 9 casos es \maxBarrido\,\%, así que la elección vale en todo el rango. La flecha converge más lento que las tensiones (\cUDos\,\% y luego \cUTres\,\%): su incertidumbre numérica es del orden de 0,5\,\%.
+
+\textbf{Discrepancia con EB.} En M2, las tensiones difieren de EB en \difSmeb\,\% (madera) y \difSceb\,\% (hormigón), mientras que la flecha 2D es mayor en \difUeb\,\%. Esta diferencia crece al refinar (\difUebUno, \difUebDos\ y \difUebTres\,\% en M1, M2 y M3). El cortante, omitido por EB, aporta una diferencia independiente de la malla; el aumento al refinar apunta al efecto local de los apoyos puntuales, cuyo campo singular hace crecer el desplazamiento local. Distinguirían ambas causas una referencia de Timoshenko, un apoyo repartido en una longitud finita o la flecha relativa en el eje neutro; no se ajustaron propiedades.
+
+\textbf{Sensibilidad.} La respuesta es lineal en $q$ (desviación máx. \maxLineal\,\%): duplicar $q$ duplica desplazamientos, tensiones y reacciones. Con $q=8$~N/mm, al pasar $E_c$ de 24000 a 36000~MPa, $|u_y|$ baja de \uEcA\ a \uEcC~mm y ambas tensiones crecen en magnitud (madera \smEcA\ a \smEcC; hormigón \scEcA\ a \scEcC~MPa) porque el eje neutro sube; las reacciones solo dependen de $q$. Estas variaciones físicas superan con creces el cambio numérico entre mallas.
+
+\textbf{Alcance.} Lo anterior es \emph{verificación} (el modelo planteado se resuelve correctamente) y \emph{sensibilidad} (respuesta a las entradas), no \emph{validación}. Para contrastar el sistema real se propone, sin haberse realizado, un ensayo de flexión que mida la flecha en $L/2$ (LVDT), deformaciones longitudinales con extensómetros a $y=150$ y $350$~mm y el deslizamiento en la interfaz. Límites: madera isótropa, unión perfecta, apoyos puntuales, linealidad, 2D.
+
+\section*{Declaración de uso de IA}
+Se utilizó Claude (Anthropic, claude.ai) para comprender las instrucciones de la actividad, como apoyo en el código (macro APDL, \texttt{modelo.py}, \texttt{referencia.py}, \texttt{postproceso.py}) y en la redacción del informe. El código fue ejecutado en MAPDL por el equipo y sus salidas revisadas (pruebas, equilibrio, equivalencia APDL/PyMAPDL); ningún resultado numérico proviene de la IA. Detalle en \texttt{USO\_IA.md}.
+
+\bibliographystyle{plain}
+\bibliography{referencias}
+\end{document}
